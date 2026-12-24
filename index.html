@@ -32,20 +32,20 @@
       {
         name: "ESign",
         desc: "دامەزراندن و بەڕێوەبرنا فایلێن IPA ل سەر iOS.",
-        installUrl: "https:"[https://moayaad8.github.io/Esign.free/](https://moayaad8.github.io/Esign.free/)"",
-        note: "پشتی دامەزراندنێ، ژ Settings > General > VPN & Device Management باوەریێ پێ بدە."
+        installUrl: "#esign",
+        note: "لینکێ OTA یێ HTTPS ل ڤێرێ دانی و پشتی دامەزراندنێ باوەریێ پێ بدە."
       },
       {
         name: "KSign",
         desc: "ئامرازەکێ دی بۆ ساینکرنا ئەپان ب سێرتیفیکەیتێ.",
-        installUrl: "https:"[https://moayaad8.github.io/Esign.free/](https://moayaad8.github.io/Esign.free/)"",
-      note: "ب تنێ سێرتیفیکەیت و پڕۆفایلێ خۆ یێ دروست بکار بینە."
+        installUrl: "#ksign",
+        note: "ب تنێ سێرتیفیکەیت و پڕۆفایلێ خۆ یێ دروست بکار بینە."
       },
       {
         name: "GBox",
         desc: "ڕێکخستنا ئەپێن دەرەکی ب شێوازێ ڕێکخستی.",
-        installUrl: "https:"[https://moayaad8.github.io/Esign.free/](https://moayaad8.github.io/Esign.free/)"",
-        note: "ئەگەر لینکێ OTA یێ HTTPS هەبیت، ل جهێ installUrl دانی."
+        installUrl: "#gbox",
+        note: "ئەگەر لینکێ itms-services:// هەبیت، دڤێت فایلێ .plist ل سەر HTTPS بیت."
       }
     ];
 
@@ -58,7 +58,7 @@
       <div class="card" data-index="${i}">
         <h3>${t.name}</h3>
         <p>${t.desc}</p>
-        <a class="btn" href="${t.installUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Install</a>
+        <a class="btn" href="${t.installUrl}" onclick="event.stopPropagation()">Install</a>
       </div>
     `).join("");
 
@@ -67,7 +67,7 @@
         <h2>${tool.name}</h2>
         <p>${tool.desc}</p>
         <p style="color:#94a3b8;font-size:14px;">${tool.note}</p>
-        <a class="btn" href="${tool.installUrl}" target="_blank" rel="noopener">Open Link</a>
+        <a class="btn" href="${tool.installUrl}">Open Link</a>
       `;
       modal.style.display = "block";
     }
