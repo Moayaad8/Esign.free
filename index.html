@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kord Tools</title>
+  <style>
+    body { font-family: sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 900px; margin: auto; }
+    .card { background: #1e293b; border-radius: 14px; padding: 16px; cursor: pointer; }
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0 0 14px; color: #cbd5e1; font-size: 14px; }
+    .btn { display: inline-block; padding: 9px 14px; border-radius: 10px; background: #38bdf8; color: #0b1120; text-decoration: none; font-weight: 700; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); padding: 20px; }
+    .box { background: #0f172a; max-width: 480px; margin: 12vh auto; padding: 20px; border-radius: 16px; position: relative; }
+    .close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="grid" id="grid"></div>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <button class="close" id="closeModal">&times;</button>
+      <div id="playerBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const tools = [
+      {
+        name: "ESign",
+        desc: "دامەزراندن و بەڕێوەبرنا فایلێن IPA ل سەر iOS.",
+        installUrl: "https://example.com/esign",
+        note: "پشتی دامەزراندنێ، ژ Settings > General > VPN & Device Management باوەریێ پێ بدە."
+      },
+      {
+        name: "KSign",
+        desc: "ئامرازەکێ دی بۆ ساینکرنا ئەپان ب سێرتیفیکەیتێ.",
+        installUrl: "https://example.com/ksign",
+        note: "ب تنێ سێرتیفیکەیت و مۆبایل-پڕۆفایلێ خۆ یێ دروست بکار بینە."
+      },
+      {
+        name: "GBox",
+        desc: "ڕێکخستنا ئەپێن دەرەکی ب شێوازێ ڕێکخستی.",
+        installUrl: "https://example.com/gbox",
+        note: "ئەگەر لینکێ OTA هەبیت، ل جهێ installUrl دانی."
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const modal = document.getElementById("modal");
+    const playerBox = document.getElementById("playerBox");
+    const closeModal = document.getElementById("closeModal");
+
+    grid.innerHTML = tools.map((t, i) => `
+      <div class="card" data-index="${i}">
+        <h3>${t.name}</h3>
+        <p>${t.desc}</p>
+        <a class="btn" href="${t.installUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Install</a>
+      </div>
+    `).join("");
+
+    function openTool(tool) {
