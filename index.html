@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ku">
+<html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kord Tools</title>
+  <title>iOS Tools</title>
   <style>
     body { font-family: sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 20px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 900px; margin: auto; }
@@ -12,10 +12,9 @@
     .card p { margin: 0 0 14px; color: #cbd5e1; font-size: 14px; }
     .btn { display: inline-block; padding: 9px 14px; border-radius: 10px; background: #38bdf8; color: #0b1120; text-decoration: none; font-weight: 700; }
 
-    /* Modal */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); padding: 20px; }
     .box { background: #0f172a; max-width: 480px; margin: 12vh auto; padding: 20px; border-radius: 16px; position: relative; }
-    .close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+    .close { position: absolute; top: 12px; left: 14px; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -40,13 +39,13 @@
         name: "KSign",
         desc: "ئامرازەکێ دی بۆ ساینکرنا ئەپان ب سێرتیفیکەیتێ.",
         installUrl: "https://example.com/ksign",
-        note: "ب تنێ سێرتیفیکەیت و مۆبایل-پڕۆفایلێ خۆ یێ دروست بکار بینە."
+        note: "ب تنێ سێرتیفیکەیت و پڕۆفایلێ خۆ یێ دروست بکار بینە."
       },
       {
         name: "GBox",
         desc: "ڕێکخستنا ئەپێن دەرەکی ب شێوازێ ڕێکخستی.",
         installUrl: "https://example.com/gbox",
-        note: "ئەگەر لینکێ OTA هەبیت، ل جهێ installUrl دانی."
+        note: "ئەگەر لینکێ OTA یێ HTTPS هەبیت، ل جهێ installUrl دانی."
       }
     ];
 
@@ -64,3 +63,30 @@
     `).join("");
 
     function openTool(tool) {
+      playerBox.innerHTML = `
+        <h2>${tool.name}</h2>
+        <p>${tool.desc}</p>
+        <p style="color:#94a3b8;font-size:14px;">${tool.note}</p>
+        <a class="btn" href="${tool.installUrl}" target="_blank" rel="noopener">Open Link</a>
+      `;
+      modal.style.display = "block";
+    }
+
+    function hideTool() {
+      modal.style.display = "none";
+      playerBox.innerHTML = "";
+    }
+
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      openTool(tools[Number(card.dataset.index)]);
+    });
+
+    closeModal.addEventListener("click", hideTool);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) hideTool();
+    });
+  </script>
+</body>
+</html>
